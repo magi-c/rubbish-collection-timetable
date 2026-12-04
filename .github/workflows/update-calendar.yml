@@ -1,0 +1,58 @@
+name: Aktualizacja kalendarza odpadów
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"   # w każdy poniedziałek ok. 6:17 czasu polskiego (godzina w UTC)
+  workflow_dispatch:       # przycisk "Run workflow" do ręcznego uruchomienia
+
+permissions:
+  contents: write          # zapis pliku .ics do repozytorium
+  issues: write            # zgłoszenie (issue) przy błędzie
+
+concurrency:
+  group: update-calendar
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalacja zależności
+        run: pip install pdfplumber
+
+      - name: Pobranie harmonogramu i aktualizacja kalendarza
+        run: python update_calendar.py
+
+      - name: Zapis zmian w repozytorium
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- *.ics state.json events.json
+          if git diff --cached --quiet; then
+            echo "Brak zmian do zapisania."
+          else
+            git commit -m "Aktualizacja harmonogramu odbioru odpadów"
+            git push
+          fi
+
+      - name: Zgłoszenie problemu
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="Automatyczna aktualizacja harmonogramu nie powiodła się"
+          OPEN=$(gh issue list --state open --search "$TITLE in:title" --json number --jq 'length')
+          if [ "$OPEN" = "0" ]; then
+            gh issue create --title "$TITLE" --body "Kalendarz NIE został zmieniony. Szczegóły błędu: $RUN_URL
+
+          Najczęstsze przyczyny: gmina zmieniła wygląd PDF lub strony, albo strona była chwilowo niedostępna. Sprawdź harmonogram ręcznie, a po naprawie zamknij to zgłoszenie."
+          else
+            echo "Otwarte zgłoszenie już istnieje."
+          fi
