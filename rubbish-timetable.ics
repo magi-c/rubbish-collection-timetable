@@ -3,51 +3,22 @@ VERSION:2.0
 PRODID:-//Odbior odpadow//Konstancin-Jeziorna Sektor II//PL
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Odbiór odpadów – Sektor II (Konstancin-Jeziorna)
+X-WR-CALNAME:Odbiór odpadów – Sektor II (papier, szkło, tekstylia)
+NAME:Odbiór odpadów – Sektor II (papier, szkło, tekstylia)
 X-WR-TIMEZONE:Europe/Warsaw
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:konstancin-s2-20261104@odpady
-DTSTAMP:20261203T131810Z
-DTSTART;VALUE=DATE:20261104
-DTEND;VALUE=DATE:20261105
-SUMMARY:♻️ Odbiór: Bio kuchenne + Bio ogrodowe
-DESCRIPTION:Wystaw pojemniki/worki przed ogrodzeniem posesji do godz. 7:00.
- \nReklamacje w ciągu 3 dni: odpady@konstancinjeziorna.pl\, tel. 22 484 24
-  12.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Jutro odbiór: Bio kuchenne + Bio ogrodowe
-TRIGGER:-PT6H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:konstancin-s2-20261109@odpady
-DTSTAMP:20261203T131810Z
-DTSTART;VALUE=DATE:20261109
-DTEND;VALUE=DATE:20261110
-SUMMARY:♻️ Odbiór: Tworzywa sztuczne, metale
-DESCRIPTION:Wystaw pojemniki/worki przed ogrodzeniem posesji do godz. 7:00.
- \nReklamacje w ciągu 3 dni: odpady@konstancinjeziorna.pl\, tel. 22 484 24
-  12.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Jutro odbiór: Tworzywa sztuczne, metale
-TRIGGER:-PT6H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:konstancin-s2-20261110@odpady
-DTSTAMP:20261203T131810Z
+UID:konstancin-s2-20261110-papier-pst@odpady
+DTSTAMP:20261204T081016Z
 DTSTART;VALUE=DATE:20261110
 DTEND;VALUE=DATE:20261111
-SUMMARY:♻️ Odbiór: Papier
+SUMMARY:🔵 Odbiór: Papier
 DESCRIPTION:Wystaw pojemniki/worki przed ogrodzeniem posesji do godz. 7:00.
  \nReklamacje w ciągu 3 dni: odpady@konstancinjeziorna.pl\, tel. 22 484 24
   12.
+COLOR:deepskyblue
+CATEGORIES:Papier
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -56,62 +27,16 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:konstancin-s2-20261112@odpady
-DTSTAMP:20261203T131810Z
-DTSTART;VALUE=DATE:20261112
-DTEND;VALUE=DATE:20261113
-SUMMARY:♻️ Odbiór: Zmieszane
-DESCRIPTION:Wystaw pojemniki/worki przed ogrodzeniem posesji do godz. 7:00.
- \nReklamacje w ciągu 3 dni: odpady@konstancinjeziorna.pl\, tel. 22 484 24
-  12.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Jutro odbiór: Zmieszane
-TRIGGER:-PT6H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:konstancin-s2-20261118@odpady
-DTSTAMP:20261203T131810Z
-DTSTART;VALUE=DATE:20261118
-DTEND;VALUE=DATE:20261119
-SUMMARY:♻️ Odbiór: Bio kuchenne + Bio ogrodowe
-DESCRIPTION:Wystaw pojemniki/worki przed ogrodzeniem posesji do godz. 7:00.
- \nReklamacje w ciągu 3 dni: odpady@konstancinjeziorna.pl\, tel. 22 484 24
-  12.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Jutro odbiór: Bio kuchenne + Bio ogrodowe
-TRIGGER:-PT6H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:konstancin-s2-20261123@odpady
-DTSTAMP:20261203T131810Z
-DTSTART;VALUE=DATE:20261123
-DTEND;VALUE=DATE:20261124
-SUMMARY:♻️ Odbiór: Tworzywa sztuczne, metale
-DESCRIPTION:Wystaw pojemniki/worki przed ogrodzeniem posesji do godz. 7:00.
- \nReklamacje w ciągu 3 dni: odpady@konstancinjeziorna.pl\, tel. 22 484 24
-  12.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Jutro odbiór: Tworzywa sztuczne, metale
-TRIGGER:-PT6H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:konstancin-s2-20261124@odpady
-DTSTAMP:20261203T131810Z
+UID:konstancin-s2-20261124-szklo-pst@odpady
+DTSTAMP:20261204T081016Z
 DTSTART;VALUE=DATE:20261124
 DTEND;VALUE=DATE:20261125
-SUMMARY:♻️ Odbiór: Szkło
+SUMMARY:🟢 Odbiór: Szkło
 DESCRIPTION:Wystaw pojemniki/worki przed ogrodzeniem posesji do godz. 7:00.
  \nReklamacje w ciągu 3 dni: odpady@konstancinjeziorna.pl\, tel. 22 484 24
   12.
+COLOR:yellowgreen
+CATEGORIES:Szkło
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -120,62 +45,16 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:konstancin-s2-20261126@odpady
-DTSTAMP:20261203T131810Z
-DTSTART;VALUE=DATE:20261126
-DTEND;VALUE=DATE:20261127
-SUMMARY:♻️ Odbiór: Zmieszane
-DESCRIPTION:Wystaw pojemniki/worki przed ogrodzeniem posesji do godz. 7:00.
- \nReklamacje w ciągu 3 dni: odpady@konstancinjeziorna.pl\, tel. 22 484 24
-  12.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Jutro odbiór: Zmieszane
-TRIGGER:-PT6H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:konstancin-s2-20261202@odpady
-DTSTAMP:20261203T131810Z
-DTSTART;VALUE=DATE:20261202
-DTEND;VALUE=DATE:20261203
-SUMMARY:♻️ Odbiór: Bio kuchenne + Bio ogrodowe
-DESCRIPTION:Wystaw pojemniki/worki przed ogrodzeniem posesji do godz. 7:00.
- \nReklamacje w ciągu 3 dni: odpady@konstancinjeziorna.pl\, tel. 22 484 24
-  12.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Jutro odbiór: Bio kuchenne + Bio ogrodowe
-TRIGGER:-PT6H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:konstancin-s2-20261207@odpady
-DTSTAMP:20261203T131810Z
-DTSTART;VALUE=DATE:20261207
-DTEND;VALUE=DATE:20261208
-SUMMARY:♻️ Odbiór: Tworzywa sztuczne, metale
-DESCRIPTION:Wystaw pojemniki/worki przed ogrodzeniem posesji do godz. 7:00.
- \nReklamacje w ciągu 3 dni: odpady@konstancinjeziorna.pl\, tel. 22 484 24
-  12.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Jutro odbiór: Tworzywa sztuczne, metale
-TRIGGER:-PT6H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:konstancin-s2-20261208@odpady
-DTSTAMP:20261203T131810Z
+UID:konstancin-s2-20261208-papier-pst@odpady
+DTSTAMP:20261204T081016Z
 DTSTART;VALUE=DATE:20261208
 DTEND;VALUE=DATE:20261209
-SUMMARY:♻️ Odbiór: Papier
+SUMMARY:🔵 Odbiór: Papier
 DESCRIPTION:Wystaw pojemniki/worki przed ogrodzeniem posesji do godz. 7:00.
  \nReklamacje w ciągu 3 dni: odpady@konstancinjeziorna.pl\, tel. 22 484 24
   12.
+COLOR:deepskyblue
+CATEGORIES:Papier
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -184,30 +63,16 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:konstancin-s2-20261210@odpady
-DTSTAMP:20261203T131810Z
-DTSTART;VALUE=DATE:20261210
-DTEND;VALUE=DATE:20261211
-SUMMARY:♻️ Odbiór: Zmieszane
-DESCRIPTION:Wystaw pojemniki/worki przed ogrodzeniem posesji do godz. 7:00.
- \nReklamacje w ciągu 3 dni: odpady@konstancinjeziorna.pl\, tel. 22 484 24
-  12.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Jutro odbiór: Zmieszane
-TRIGGER:-PT6H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:konstancin-s2-20261211@odpady
-DTSTAMP:20261203T131810Z
+UID:konstancin-s2-20261211-tekstylia-pst@odpady
+DTSTAMP:20261204T081016Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
-SUMMARY:♻️ Odbiór: Tekstylia
+SUMMARY:🟣 Odbiór: Tekstylia
 DESCRIPTION:Wystaw pojemniki/worki przed ogrodzeniem posesji do godz. 7:00.
  \nReklamacje w ciągu 3 dni: odpady@konstancinjeziorna.pl\, tel. 22 484 24
   12.
+COLOR:rebeccapurple
+CATEGORIES:Tekstylia
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -216,82 +81,20 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:konstancin-s2-20261216@odpady
-DTSTAMP:20261203T131810Z
-DTSTART;VALUE=DATE:20261216
-DTEND;VALUE=DATE:20261217
-SUMMARY:♻️ Odbiór: Bio kuchenne
-DESCRIPTION:Wystaw pojemniki/worki przed ogrodzeniem posesji do godz. 7:00.
- \nReklamacje w ciągu 3 dni: odpady@konstancinjeziorna.pl\, tel. 22 484 24
-  12.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Jutro odbiór: Bio kuchenne
-TRIGGER:-PT6H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:konstancin-s2-20261221@odpady
-DTSTAMP:20261203T131810Z
-DTSTART;VALUE=DATE:20261221
-DTEND;VALUE=DATE:20261222
-SUMMARY:♻️ Odbiór: Tworzywa sztuczne, metale
-DESCRIPTION:Wystaw pojemniki/worki przed ogrodzeniem posesji do godz. 7:00.
- \nReklamacje w ciągu 3 dni: odpady@konstancinjeziorna.pl\, tel. 22 484 24
-  12.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Jutro odbiór: Tworzywa sztuczne, metale
-TRIGGER:-PT6H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:konstancin-s2-20261222@odpady
-DTSTAMP:20261203T131810Z
+UID:konstancin-s2-20261222-szklo-pst@odpady
+DTSTAMP:20261204T081016Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
-SUMMARY:♻️ Odbiór: Szkło
+SUMMARY:🟢 Odbiór: Szkło
 DESCRIPTION:Wystaw pojemniki/worki przed ogrodzeniem posesji do godz. 7:00.
  \nReklamacje w ciągu 3 dni: odpady@konstancinjeziorna.pl\, tel. 22 484 24
   12.
+COLOR:yellowgreen
+CATEGORIES:Szkło
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Jutro odbiór: Szkło
-TRIGGER:-PT6H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:konstancin-s2-20261223@odpady
-DTSTAMP:20261203T131810Z
-DTSTART;VALUE=DATE:20261223
-DTEND;VALUE=DATE:20261224
-SUMMARY:♻️ Odbiór: Zmieszane
-DESCRIPTION:Wystaw pojemniki/worki przed ogrodzeniem posesji do godz. 7:00.
- \nReklamacje w ciągu 3 dni: odpady@konstancinjeziorna.pl\, tel. 22 484 24
-  12.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Jutro odbiór: Zmieszane
-TRIGGER:-PT6H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:konstancin-s2-20261230@odpady
-DTSTAMP:20261203T131810Z
-DTSTART;VALUE=DATE:20261230
-DTEND;VALUE=DATE:20261231
-SUMMARY:♻️ Odbiór: Bio kuchenne
-DESCRIPTION:Wystaw pojemniki/worki przed ogrodzeniem posesji do godz. 7:00.
- \nReklamacje w ciągu 3 dni: odpady@konstancinjeziorna.pl\, tel. 22 484 24
-  12.
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Jutro odbiór: Bio kuchenne
 TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
