@@ -24,7 +24,7 @@ SECTOR = "2"
 SELECTED = ["Papier", "Szkło", "Tekstylia"]
 # Frakcje, które muszą wystąpić co najmniej raz w każdym miesiącu (kontrola poprawności):
 REQUIRED_EACH_MONTH = ["Papier", "Szkło"]
-ICS_FILE = "odbior-odpadow-sektor-2-papier-szklo-tekstylia.ics"
+ICS_FILE = "papier-szklo-tekstylia.ics"
 CAL_NAME = "Odbiór odpadów – Sektor II (papier, szkło, tekstylia)"
 UID_SUFFIX = "-pst@odpady"          # zgodne z ręcznie przygotowanym plikiem -> brak duplikatów
 KEEP_DAYS = 365                     # jak długo trzymać minione terminy w kalendarzu
