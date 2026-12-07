@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "17 5 * * 1"   # w każdy poniedziałek ok. 6:17 czasu polskiego (godzina w UTC)
   workflow_dispatch:       # przycisk "Run workflow" do ręcznego uruchomienia
+    inputs:
+      force:
+        description: "Wygeneruj kalendarz od nowa, nawet jeśli harmonogram się nie zmienił"
+        type: boolean
+        default: false
 
 permissions:
   contents: write          # zapis pliku .ics do repozytorium
@@ -27,13 +32,21 @@ jobs:
         run: pip install pdfplumber
 
       - name: Pobranie harmonogramu i aktualizacja kalendarza
-        run: python update_calendar.py
+        run: |
+          if [ "${{ inputs.force }}" = "true" ]; then
+            python update_calendar.py --force
+          else
+            python update_calendar.py
+          fi
 
       - name: Zapis zmian w repozytorium
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- *.ics state.json events.json
+          # dodaj tylko te pliki, które istnieją (brak pliku nie jest błędem)
+          for f in *.ics state.json events.json; do
+            if [ -e "$f" ]; then git add -- "$f"; fi
+          done
           if git diff --cached --quiet; then
             echo "Brak zmian do zapisania."
           else
