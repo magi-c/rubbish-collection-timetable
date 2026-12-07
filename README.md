@@ -7,7 +7,8 @@ Po jednorazowym dodaniu kalendarza w telefonie dzień przed każdym odbiorem dos
 **Adres kalendarza:**
 
 ```
-https://magi-c.github.io/rubbish-collection-timetable/rubbish-timetable.ics
+https://magi-c.github.io/rubbish-collection-timetable/papier-szklo-tekstylia.ics
+
 ```
 
 | Frakcja | Oznaczenie w kalendarzu |
@@ -41,7 +42,7 @@ Google odświeża subskrybowane kalendarze co kilka godzin, czasem raz na dobę.
 **Sposób szybki:** otwórz w Safari poniższy adres (skopiuj go i wklej w pasek adresu), a następnie stuknij **Subskrybuj**:
 
 ```
-webcal://magi-c.github.io/rubbish-collection-timetable/rubbish-timetable.ics
+webcal://magi-c.github.io/rubbish-collection-timetable/papier-szklo-tekstylia.ics
 ```
 
 **Sposób przez Ustawienia:**
@@ -85,7 +86,7 @@ Jeśli coś pójdzie nie tak, np. gmina zmieni wygląd PDF albo strona będzie n
 
 | Plik | Opis |
 |---|---|
-| `odbior-odpadow-sektor-2-papier-szklo-tekstylia.ics` | Kalendarz do subskrypcji (generowany automatycznie) |
+| `papier-szklo-tekstylia.ics` | Kalendarz do subskrypcji (generowany automatycznie) |
 | `update_calendar.py` | Skrypt: pobranie harmonogramu, odczyt PDF, wygenerowanie `.ics` |
 | `.github/workflows/update-calendar.yml` | Harmonogram uruchamiania skryptu (GitHub Actions) |
 | `events.json` | Lista terminów (generowana automatycznie, minione terminy są przechowywane przez rok) |
