@@ -54,18 +54,32 @@ jobs:
             git push
           fi
 
+      - name: Kontrola, czy harmonogram nie wygasa
+        id: period
+        run: python update_calendar.py --check-period
+
       - name: Zgłoszenie problemu
         if: failure()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          PERIOD_FAILED: ${{ steps.period.outcome == 'failure' }}
         run: |
-          TITLE="Automatyczna aktualizacja harmonogramu nie powiodła się"
-          OPEN=$(gh issue list --state open --search "$TITLE in:title" --json number --jq 'length')
-          if [ "$OPEN" = "0" ]; then
-            gh issue create --title "$TITLE" --body "Kalendarz NIE został zmieniony. Szczegóły błędu: $RUN_URL
+          if [ "$PERIOD_FAILED" = "true" ]; then
+            TITLE="Brak nowego harmonogramu odbioru odpadów"
+            BODY="Obecny harmonogram niedługo się kończy (albo już się skończył), a na stronie gminy nie ma nowego. Szczegóły: $RUN_URL
+
+          Sprawdź stronę gminy: https://www.konstancinjeziorna.pl/page/harmonogramy-odbioru-odpadow-komunalnych
+          Gdy pojawi się nowy PDF, uruchom workflow ręcznie (Run workflow) i zamknij to zgłoszenie."
+          else
+            TITLE="Automatyczna aktualizacja harmonogramu nie powiodła się"
+            BODY="Kalendarz NIE został zmieniony. Szczegóły błędu: $RUN_URL
 
           Najczęstsze przyczyny: gmina zmieniła wygląd PDF lub strony, albo strona była chwilowo niedostępna. Sprawdź harmonogram ręcznie, a po naprawie zamknij to zgłoszenie."
+          fi
+          OPEN=$(gh issue list --state open --search "$TITLE in:title" --json number --jq 'length')
+          if [ "$OPEN" = "0" ]; then
+            gh issue create --title "$TITLE" --body "$BODY"
           else
             echo "Otwarte zgłoszenie już istnieje."
           fi

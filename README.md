@@ -86,6 +86,8 @@ Kalendarz aktualizuje się automatycznie przez **GitHub Actions**:
 
 Jeśli coś pójdzie nie tak, np. gmina zmieni wygląd PDF albo strona będzie niedostępna, plik kalendarza **nie jest zmieniany**. Workflow zakłada wtedy zgłoszenie (issue) w repozytorium, a właściciel dostaje powiadomienie e-mailem.
 
+ Osobne zgłoszenie powstaje też wtedy, gdy obecny harmonogram kończy się za mniej niż 14 dni, a gmina nie opublikowała jeszcze nowego.
+
 ### Pliki w repozytorium
 
 | Plik | Opis |

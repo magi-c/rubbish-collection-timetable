@@ -1,0 +1,28 @@
+name: Testy
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Czcionka z polskimi znakami (do sztucznych PDF w testach)
+        run: |
+          if [ ! -f /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf ]; then
+            sudo apt-get update && sudo apt-get install -y fonts-dejavu-core
+          fi
+
+      - name: Instalacja zależności
+        run: pip install pdfplumber reportlab pytest
+
+      - name: Testy
+        run: python -m pytest -v

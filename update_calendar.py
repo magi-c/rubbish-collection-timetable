@@ -9,6 +9,7 @@ Automatyczna aktualizacja kalendarza odbioru odpadów (Konstancin-Jeziorna).
 5. Zapisuje events.json, state.json i plik .ics.
 
 Test lokalny na pliku:  python update_calendar.py --pdf harmonogram.pdf
+Kontrola, czy harmonogram nie wygasa:  python update_calendar.py --check-period
 """
 import argparse, calendar, hashlib, json, os, re, sys, urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -30,6 +31,7 @@ UID_SUFFIX = "-pst@odpady"          # zgodne z ręcznie przygotowanym plikiem ->
 KEEP_DAYS = 365                     # jak długo trzymać minione terminy w kalendarzu
 STATE_FILE = "state.json"
 EVENTS_FILE = "events.json"
+WARN_DAYS = 14                      # alarm, gdy obecny harmonogram kończy się za mniej dni, a nowego brak
 
 # nazwa: (kolor z legendy RGB 0-1, emoji, slug do UID)
 FRACTIONS = {
@@ -302,11 +304,31 @@ def save(path, data):
         f.write("\n")
 
 
+def check_period():
+    """Błąd, jeśli zapisany harmonogram kończy się za mniej niż WARN_DAYS dni (gmina nie wrzuciła nowego)."""
+    state = load(STATE_FILE, {})
+    period = state.get("period")
+    if not period:
+        raise ScheduleError(f"Brak okresu harmonogramu w {STATE_FILE}.")
+    end = date.fromisoformat(period[1])
+    left = (end - date.today()).days
+    if left < 0:
+        raise ScheduleError(f"Harmonogram wygasł {end} ({-left} dni temu), a na stronie gminy nie ma nowego. "
+                            "Kalendarz nie ma przyszłych terminów.")
+    if left < WARN_DAYS:
+        raise ScheduleError(f"Harmonogram kończy się {end} (za {left} dni), a na stronie gminy nie ma jeszcze nowego.")
+    log(f"Harmonogram ważny do {end} (jeszcze {left} dni).")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pdf", help="lokalny plik PDF zamiast pobierania ze strony (test)")
     ap.add_argument("--force", action="store_true", help="przetwórz nawet jeśli PDF się nie zmienił")
+    ap.add_argument("--check-period", action="store_true",
+                    help=f"tylko sprawdź, czy harmonogram nie kończy się za mniej niż {WARN_DAYS} dni")
     args = ap.parse_args()
+    if args.check_period:
+        return check_period()
 
     state = load(STATE_FILE, {})
     today = date.today()
@@ -314,14 +336,16 @@ def main():
     if args.pdf:
         url, label = os.path.abspath(args.pdf), "plik lokalny"
         pdf_path = args.pdf
-        data = open(pdf_path, "rb").read()
+        with open(pdf_path, "rb") as f:
+            data = f.read()
     else:
         url, label = find_latest_pdf()
         data = http_get(url)
         if not data.startswith(b"%PDF"):
             raise ScheduleError(f"Pod adresem {url} nie ma pliku PDF.")
         pdf_path = "harmonogram.pdf"
-        open(pdf_path, "wb").write(data)
+        with open(pdf_path, "wb") as f:
+            f.write(data)
 
     sha = hashlib.sha256(data).hexdigest()
     if sha == state.get("sha256") and not args.force:
