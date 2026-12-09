@@ -8,7 +8,6 @@ Po jednorazowym dodaniu kalendarza w telefonie dzień przed każdym odbiorem dos
 
 ```
 https://magi-c.github.io/rubbish-collection-timetable/papier-szklo-tekstylia.ics
-
 ```
 
 | Frakcja | Oznaczenie w kalendarzu |
@@ -39,11 +38,7 @@ Google odświeża subskrybowane kalendarze co kilka godzin, czasem raz na dobę.
 
 ### iPhone / iPad (Kalendarz Apple)
 
-**Sposób szybki:** otwórz w Safari poniższy adres (skopiuj go i wklej w pasek adresu), a następnie stuknij **Subskrybuj**:
-
-```
-webcal://magi-c.github.io/rubbish-collection-timetable/papier-szklo-tekstylia.ics
-```
+**Sposób szybki:** otwórz na iPhonie stronę **[magi-c.github.io/rubbish-collection-timetable](https://magi-c.github.io/rubbish-collection-timetable/)**, stuknij przycisk **Subskrybuj**, a potem potwierdź **Subskrybuj**.
 
 **Sposób przez Ustawienia:**
 
