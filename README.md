@@ -1,5 +1,14 @@
 # ♻️ Kalendarz odbioru odpadów – Konstancin-Jeziorna, Sektor II
 
+## ⚡ Najszybszy sposób na dodanie kalendarza
+
+👉 **[magi-c.github.io/rubbish-collection-timetable](https://magi-c.github.io/rubbish-collection-timetable/)**
+
+- **iPhone / iPad / Mac:** otwórz stronę i stuknij **Subskrybuj**.
+- **Kalendarz Google:** otwórz stronę **na komputerze** i kliknij **Dodaj do Kalendarza Google**. Aplikacja Kalendarz Google na telefonie nie dodaje kalendarzy z adresu URL. Po dodaniu kalendarz sam pojawi się w telefonie. Przypomnienia trzeba ustawić ręcznie, patrz [Android / Google Calendar](#android--google-calendar).
+
+---
+
 Kalendarz do subskrypcji z terminami odbioru **papieru, szkła i tekstyliów** w Sektorze II gminy Konstancin-Jeziorna.
 
 Po jednorazowym dodaniu kalendarza w telefonie dzień przed każdym odbiorem dostaniesz przypomnienie, np. „Jutro odbiór: Papier”. Nie trzeba niczego instalować, rejestrować się ani podawać adresu e-mail. Gdy gmina opublikuje nowy harmonogram, terminy w Twoim kalendarzu zaktualizują się same.
