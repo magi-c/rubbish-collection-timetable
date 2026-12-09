@@ -43,10 +43,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:konstancin-s2-20261208-papier-pst@odpady
-DTSTAMP:20261207T103837Z
-DTSTART;VALUE=DATE:20261208
-DTEND;VALUE=DATE:20261209
+UID:konstancin-s2-20261209-papier-pst@odpady
+DTSTAMP:20261208T103837Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
 SUMMARY:🔵 Odbiór: Papier
 DESCRIPTION:Wystaw pojemniki/worki przed ogrodzeniem posesji do godz. 7:00.
  \nReklamacje w ciągu 3 dni: odpady@konstancinjeziorna.pl\, tel. 22 484 24
